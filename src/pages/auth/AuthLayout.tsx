@@ -63,9 +63,10 @@ export function AuthLayout({
               <div>
                 <p className="font-semibold">Supabase environment variables not set</p>
                 <p className="mt-0.5">
-                  Copy <code className="bg-white/70 px-1 rounded">.env.example</code> to{' '}
-                  <code className="bg-white/70 px-1 rounded">.env</code> and add{' '}
-                  <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_PUBLISHABLE_KEY</code>.
+                  Add <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_PUBLISHABLE_KEY</code>{' '}
+                  to your local <code className="bg-white/70 px-1 rounded">.env</code> file or to
+                  your hosting provider&apos;s Environment Variables (e.g. Vercel → Settings →
+                  Environment Variables) and redeploy.
                 </p>
               </div>
             </div>

@@ -26,7 +26,8 @@ export function ProtectedRoute() {
             <CardDescription>
               Memento uses real Supabase Auth, PostgreSQL, and private Storage. Add your project
               credentials to <code className="rounded bg-cream-200 px-1.5 py-0.5 text-xs">.env</code>{' '}
-              and restart the dev server to sign in.
+              locally—or in Vercel under <strong>Project Settings → Environment Variables</strong>{' '}
+              and redeploy.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">

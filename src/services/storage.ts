@@ -1,4 +1,9 @@
-import { requireSupabase, STORAGE_BUCKET } from '@/lib/supabase'
+import {
+  requireSupabase,
+  STORAGE_BUCKET,
+  supabasePublishableKey,
+  supabaseUrl,
+} from '@/lib/supabase'
 
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024
 const ALLOWED_MIME_TYPES = new Set([
@@ -52,13 +57,13 @@ export async function uploadPrivatePhoto(params: {
     data: { session },
   } = await client.auth.getSession()
 
-  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string
-  const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string
+  const baseUrl = supabaseUrl
+  const supabaseKey = supabasePublishableKey
 
-  if (session?.access_token && supabaseUrl && supabaseKey) {
+  if (session?.access_token && baseUrl && supabaseKey) {
     await new Promise<void>((resolve, reject) => {
       const xhr = new XMLHttpRequest()
-      const endpoint = `${supabaseUrl.replace(/\/$/, '')}/storage/v1/object/${STORAGE_BUCKET}/${storagePath}`
+      const endpoint = `${baseUrl.replace(/\/$/, '')}/storage/v1/object/${STORAGE_BUCKET}/${storagePath}`
 
       xhr.open('POST', endpoint, true)
       xhr.setRequestHeader('Authorization', `Bearer ${session.access_token}`)
